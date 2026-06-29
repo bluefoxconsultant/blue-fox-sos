@@ -1,14 +1,14 @@
 [Desktop Entry]
-Name=RustDesk
-GenericName=Remote Desktop
-Comment=Remote Desktop
+Name=Blue Fox SOS
+GenericName=Remote Support
+Comment=Secure remote support by Blue Fox
 Exec=rustdesk %u
 Icon=rustdesk
 Terminal=false
 Type=Application
 StartupNotify=true
 Categories=Network;RemoteAccess;GTK;
-Keywords=internet;linux;dart;rust;remote-control;p2p;teamviewer;rust-lang;rdp;remote-desktop;vnc;
+Keywords=remote-support;blue-fox;remote-control;remote-desktop;
 Actions=new-window;
 StartupWMClass=rustdesk
 
