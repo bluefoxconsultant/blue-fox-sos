@@ -3119,6 +3119,12 @@ jobs:
           pushd appimage
           ./build-apprun.sh ${{ matrix.job.arch }}
           sudo appimage-builder --skip-tests --recipe ./AppImageBuilder-${{ matrix.job.arch }}.yml
+          # Blue Fox SOS: app_info.name is the displayed name, and appimage-builder also names the
+          # file after it; bring the file back to the name the publish step expects.
+          for f in ./*-${{ env.VERSION }}-${{ matrix.job.arch }}.AppImage; do
+            [ "$f" = "./rustdesk-${{ env.VERSION }}-${{ matrix.job.arch }}.AppImage" ] || mv "$f" "./rustdesk-${{ env.VERSION }}-${{ matrix.job.arch }}.AppImage"
+          done
+          ls -l ./rustdesk-${{ env.VERSION }}-${{ matrix.job.arch }}.AppImage
           cmp AppDir/AppRun appimage-build/AppRun/v2.0.0/AppRun-Release-${{ matrix.job.arch }}
 
       - name: Publish appimage package
